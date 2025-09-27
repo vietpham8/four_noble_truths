@@ -1,0 +1,47 @@
+{
+  "name": "four-noble-truths-mindmap",
+  "version": "1.0.0",
+  "description": "Interactive mindmap visualization of the Four Noble Truths (Tứ Diệu Đế) in Buddhism",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -p 3000",
+    "build": "echo 'Static site - no build process required'",
+    "dev": "npx serve . -p 3000 --reload",
+    "preview": "npx serve . -p 8080"
+  },
+  "keywords": [
+    "buddhism",
+    "four-noble-truths",
+    "tu-dieu-de",
+    "mindmap",
+    "interactive",
+    "meditation",
+    "dharma",
+    "vietnamese",
+    "spiritual",
+    "philosophy"
+  ],
+  "author": "Alan Pham",
+  "license": "MIT",
+  "homepage": "https://github.com/yourusername/four-noble-truths-mindmap",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/four-noble-truths-mindmap.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/four-noble-truths-mindmap/issues"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}

@@ -1,0 +1,582 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans', 'Merriweather', 'Noto Serif', 'Segoe UI', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #8B0000 0%, #FF6B35 25%, #F7931E 50%, #FFD100 75%, #C7B446 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #8B0000;
+    color: white;
+    padding: 8px;
+    text-decoration: none;
+    z-index: 1000;
+    border-radius: 4px;
+}
+
+.skip-link:focus {
+    top: 6px;
+}
+
+.header h1 {
+    color: white;
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    font-weight: 700;
+}
+
+.header .subtitle {
+    color: #f0f0f0;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-style: italic;
+}
+
+.header .author {
+    color: #e0e0e0;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Introduction */
+.intro {
+    max-width: 900px;
+    margin: 3rem auto;
+    padding: 2rem;
+    text-align: center;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.intro p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* Tree Container */
+.tree-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.mindmap-tree {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Central Node */
+.central-node {
+    fill: #8B0000;
+    stroke: #FFD100;
+    stroke-width: 3;
+    cursor: pointer;
+    filter: drop-shadow(3px 3px 6px rgba(0,0,0,0.4));
+}
+
+.central-node:hover {
+    fill: #A00000;
+    stroke: #FFF200;
+}
+
+.central-text {
+    fill: white;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+}
+
+.central-subtext {
+    fill: #FFD100;
+    font-size: 12px;
+    font-style: italic;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Truth Nodes */
+.truth-node {
+    stroke: white;
+    stroke-width: 2;
+    cursor: pointer;
+    filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+    transition: all 0.3s ease;
+}
+
+.truth-node:hover {
+    stroke-width: 3;
+    filter: drop-shadow(4px 4px 8px rgba(0,0,0,0.5));
+}
+
+.truth-number {
+    fill: white;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+}
+
+.truth-title {
+    fill: white;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Branches */
+.branch {
+    stroke-width: 3;
+    filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.2));
+}
+
+/* Truths Container */
+.truths-container {
+    max-width: 1200px;
+    margin: 4rem auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 3rem;
+}
+
+/* Truth Cards */
+.truth-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    position: relative;
+    overflow: hidden;
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.truth-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.3);
+}
+
+.truth-card[data-truth="1"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: #e74c3c;
+}
+
+.truth-card[data-truth="2"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: #f39c12;
+}
+
+.truth-card[data-truth="3"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: #27ae60;
+}
+
+.truth-card[data-truth="4"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: #8e44ad;
+}
+
+/* Truth Header */
+.truth-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.truth-number-large {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    color: white;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-right: 1.5rem;
+    flex-shrink: 0;
+}
+
+.truth-card[data-truth="1"] .truth-number-large {
+    background: #e74c3c;
+}
+
+.truth-card[data-truth="2"] .truth-number-large {
+    background: #f39c12;
+}
+
+.truth-card[data-truth="3"] .truth-number-large {
+    background: #27ae60;
+}
+
+.truth-card[data-truth="4"] .truth-number-large {
+    background: #8e44ad;
+}
+
+.truth-title-large {
+    color: #2c3e50;
+    font-size: 1.8rem;
+    margin: 0;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.truth-subtitle {
+    color: #7f8c8d;
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-top: 0.5rem;
+}
+
+/* Truth Content */
+.truth-content {
+    color: #34495e;
+    line-height: 1.7;
+}
+
+.truth-description {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #2c3e50;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
+/* Truth Aspects */
+.truth-aspects h3,
+.nirvana-explanation h3,
+.eightfold-path h3,
+.three-trainings h3 {
+    color: #2c3e50;
+    font-size: 1.4rem;
+    margin: 2rem 0 1rem 0;
+    font-weight: 600;
+}
+
+.truth-aspects h4,
+.nirvana-explanation h4,
+.eightfold-path h4,
+.three-trainings h4 {
+    color: #34495e;
+    font-size: 1.2rem;
+    margin: 1.5rem 0 0.8rem 0;
+    font-weight: 600;
+}
+
+.aspect-item,
+.training-item {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 12px;
+    border-left: 4px solid #3498db;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.aspect-item:hover,
+.training-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.aspect-item strong,
+.training-item strong {
+    color: #2c3e50;
+    display: block;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+}
+
+.aspect-item p,
+.training-item p {
+    margin: 0;
+    color: #5a6c7d;
+    line-height: 1.6;
+}
+
+/* Five Aggregates */
+.five-aggregates {
+    background: #ecf0f1;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-top: 2rem;
+    border: 2px solid #bdc3c7;
+}
+
+.five-aggregates h4 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.five-aggregates ul {
+    list-style: none;
+    padding: 0;
+}
+
+.five-aggregates li {
+    padding: 0.8rem;
+    margin: 0.5rem 0;
+    background: white;
+    border-radius: 8px;
+    border-left: 3px solid #e74c3c;
+}
+
+.five-aggregates li strong {
+    color: #c0392b;
+}
+
+/* Nirvana Qualities */
+.nirvana-qualities {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+}
+
+.nirvana-qualities li {
+    padding: 0.8rem 1rem;
+    margin: 0.5rem 0;
+    background: #e8f5e8;
+    border-radius: 8px;
+    border-left: 3px solid #27ae60;
+    color: #2c3e50;
+}
+
+/* Eightfold Path */
+.path-group {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 2px solid #ddd;
+}
+
+.path-group h4 {
+    color: #8e44ad;
+    font-size: 1.3rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    background: white;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 2px solid #8e44ad;
+}
+
+.path-item {
+    background: white;
+    padding: 1.2rem;
+    margin: 1rem 0;
+    border-radius: 10px;
+    border-left: 4px solid #8e44ad;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.path-item strong {
+    color: #8e44ad;
+    display: block;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+}
+
+.path-item p {
+    color: #5a6c7d;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: rgba(0, 0, 0, 0.3);
+    color: white;
+    margin-top: 4rem;
+    backdrop-filter: blur(10px);
+}
+
+.quote {
+    font-size: 1.4rem;
+    font-style: italic;
+    max-width: 800px;
+    margin: 0 auto 2rem auto;
+    line-height: 1.8;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.dharma-wheel {
+    font-size: 3rem;
+    opacity: 0.8;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header h1 {
+        font-size: 2.2rem;
+    }
+
+    .header .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .truths-container {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 2rem;
+    }
+
+    .truth-card {
+        padding: 2rem;
+    }
+
+    .truth-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .truth-number-large {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+
+    .truth-title-large {
+        font-size: 1.5rem;
+    }
+
+    .mindmap-tree {
+        max-width: 600px;
+    }
+
+    .intro p {
+        font-size: 1.1rem;
+    }
+
+    .central-text {
+        font-size: 14px;
+    }
+
+    .central-subtext {
+        font-size: 10px;
+    }
+
+    .truth-number {
+        font-size: 16px;
+    }
+
+    .truth-title {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        padding: 2rem 1rem;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .header .subtitle {
+        font-size: 1rem;
+    }
+
+    .truth-card {
+        padding: 1.5rem;
+    }
+
+    .truth-title-large {
+        font-size: 1.3rem;
+    }
+
+    .truth-description {
+        font-size: 1.1rem;
+    }
+
+    .mindmap-tree {
+        max-width: 400px;
+    }
+
+    .central-text {
+        font-size: 12px;
+    }
+
+    .central-subtext {
+        font-size: 8px;
+    }
+
+    .truth-number {
+        font-size: 14px;
+    }
+
+    .truth-title {
+        font-size: 8px;
+    }
+
+    .path-group h4 {
+        font-size: 1.1rem;
+    }
+
+    .aspect-item,
+    .path-item,
+    .training-item {
+        padding: 1rem;
+    }
+}

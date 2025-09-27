@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tứ Diệu Đế (The Four Noble Truths) - Interactive Mindmap</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Khám phá Tứ Diệu Đế - Four Noble Truths theo Phật giáo với mindmap tương tác chi tiết về bản chất của khổ, nguyên nhân khổ, sự chấm dứt khổ và con đường giải thoát.">
+    <meta name="keywords" content="Tứ Diệu Đế, Four Noble Truths, Phật giáo, thiền định, Niết bàn, Bát Chánh Đạo, khổ đau, giải thoát">
+    <meta name="author" content="Alan Pham">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Tứ Diệu Đế (The Four Noble Truths) - Interactive Mindmap">
+    <meta property="og:description" content="Khám phá Tứ Diệu Đế với mindmap tương tác chi tiết về giáo lý cơ bản của Phật giáo.">
+    <meta property="og:locale" content="vi_VN">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Tứ Diệu Đế (The Four Noble Truths)">
+    <meta property="twitter:description" content="Khám phá Tứ Diệu Đế với mindmap tương tác chi tiết về giáo lý cơ bản của Phật giáo.">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☸️</text></svg>">
+
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Import Vietnamese-friendly fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Link to external CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Bỏ qua đến nội dung chính</a>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <h1>Tứ Diệu Đế</h1>
+        <div class="subtitle">The Four Noble Truths</div>
+        <div class="author">Giáo lý cơ bản của Phật giáo</div>
+    </header>
+
+    <!-- Introduction -->
+    <div class="intro">
+        <p>Tứ Diệu Đế là nền tảng của giáo lý Phật giáo, gồm bốn chân lý về bản chất của khổ đau và con đường giải thoát. Đây là những hiểu biết sâu sắc về thực tại của cuộc sống và cách đạt đến sự bình an, giải thoát khỏi mọi khổ đau.</p>
+    </div>
+
+    <!-- Tree SVG -->
+    <div class="tree-container">
+        <svg viewBox="0 0 800 600" class="mindmap-tree">
+            <!-- Central Node -->
+            <circle cx="400" cy="300" r="60" class="central-node" id="central"/>
+            <text x="400" y="295" text-anchor="middle" class="central-text">Tứ Diệu Đế</text>
+            <text x="400" y="315" text-anchor="middle" class="central-subtext">Four Noble Truths</text>
+
+            <!-- Four Main Branches -->
+            <!-- First Noble Truth -->
+            <line x1="340" y1="260" x2="150" y2="120" class="branch" stroke="#e74c3c"/>
+            <circle cx="150" cy="120" r="40" class="truth-node" fill="#e74c3c" id="truth1"/>
+            <text x="150" y="115" text-anchor="middle" class="truth-number">1</text>
+            <text x="150" y="130" text-anchor="middle" class="truth-title">Khổ</text>
+
+            <!-- Second Noble Truth -->
+            <line x1="460" y1="260" x2="650" y2="120" class="branch" stroke="#f39c12"/>
+            <circle cx="650" cy="120" r="40" class="truth-node" fill="#f39c12" id="truth2"/>
+            <text x="650" y="115" text-anchor="middle" class="truth-number">2</text>
+            <text x="650" y="130" text-anchor="middle" class="truth-title">Tập</text>
+
+            <!-- Third Noble Truth -->
+            <line x1="460" y1="340" x2="650" y2="480" class="branch" stroke="#27ae60"/>
+            <circle cx="650" cy="480" r="40" class="truth-node" fill="#27ae60" id="truth3"/>
+            <text x="650" y="475" text-anchor="middle" class="truth-number">3</text>
+            <text x="650" y="490" text-anchor="middle" class="truth-title">Diệt</text>
+
+            <!-- Fourth Noble Truth -->
+            <line x1="340" y1="340" x2="150" y2="480" class="branch" stroke="#8e44ad"/>
+            <circle cx="150" cy="480" r="40" class="truth-node" fill="#8e44ad" id="truth4"/>
+            <text x="150" y="475" text-anchor="middle" class="truth-number">4</text>
+            <text x="150" y="490" text-anchor="middle" class="truth-title">Đạo</text>
+        </svg>
+    </div>
+
+    <!-- Truths Content -->
+    <main id="main-content" class="truths-container" role="main" aria-label="Tứ Diệu Đế">
+        <!-- First Noble Truth -->
+        <div class="truth-card" data-truth="1">
+            <div class="truth-header">
+                <div class="truth-number-large">1</div>
+                <h2 class="truth-title-large">Sự thật thứ nhất: Khổ (Dukkha)</h2>
+            </div>
+            <div class="truth-content">
+                <p class="truth-description">
+                    Không chỉ là đau khổ thông thường, "Dukkha" bao hàm sự không hoàn hảo, vô thường, trống rỗng và vô ngã của mọi hiện tượng.
+                </p>
+
+                <div class="truth-aspects">
+                    <h3>Ba khía cạnh của Khổ:</h3>
+
+                    <div class="aspect-item">
+                        <strong>1. Khổ-khổ (Dukkha-dukkha):</strong>
+                        <p>Những đau khổ thông thường trong cuộc sống mà ai cũng nhận ra - sinh, lão, bệnh, tử.</p>
+                    </div>
+
+                    <div class="aspect-item">
+                        <strong>2. Hoại-khổ (Viparinama-dukkha):</strong>
+                        <p>Sự đau khổ do thay đổi. Ngay cả những cảm giác hạnh phúc cũng là vô thường, và khi chúng thay đổi hoặc mất đi, chúng sẽ gây ra đau khổ.</p>
+                    </div>
+
+                    <div class="aspect-item">
+                        <strong>3. Hành-khổ (Samkhara-dukkha):</strong>
+                        <p>Khía cạnh triết học quan trọng nhất. Bản thân các "trạng thái được tạo tác" chính là khổ. Một "chúng sinh" chỉ là sự kết hợp của <strong>Năm Uẩn</strong> luôn thay đổi.</p>
+                    </div>
+                </div>
+
+                <div class="five-aggregates">
+                    <h4>Năm Uẩn (Ngũ uẩn - Five Aggregates):</h4>
+                    <ul>
+                        <li><strong>Sắc:</strong> Vật chất, thân thể</li>
+                        <li><strong>Thọ:</strong> Cảm giác (khổ, vui, trung tính)</li>
+                        <li><strong>Tưởng:</strong> Tri giác, nhận thức</li>
+                        <li><strong>Hành:</strong> Tâm sở, các hoạt động của ý chí</li>
+                        <li><strong>Thức:</strong> Ý thức, nhận biết</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Second Noble Truth -->
+        <div class="truth-card" data-truth="2">
+            <div class="truth-header">
+                <div class="truth-number-large">2</div>
+                <h2 class="truth-title-large">Sự thật thứ hai: Tập (Samudaya)</h2>
+                <div class="truth-subtitle">Nguyên nhân của Khổ</div>
+            </div>
+            <div class="truth-content">
+                <p class="truth-description">
+                    Nguồn gốc của mọi khổ đau là <strong>"sự khao khát"</strong> hay <strong>"ái dục"</strong> (tiếng Pali: Tanha). Sự khao khát này tạo ra sự tái sinh và luân hồi.
+                </p>
+
+                <div class="truth-aspects">
+                    <h3>Ba loại "khao khát":</h3>
+
+                    <div class="aspect-item">
+                        <strong>1. Dục ái (Kama-tanha):</strong>
+                        <p>Khao khát các lạc thú của giác quan - tìm kiếm khoái cảm qua thị giác, thính giác, khứu giác, vị giác, xúc giác.</p>
+                    </div>
+
+                    <div class="aspect-item">
+                        <strong>2. Hữu ái (Bhava-tanha):</strong>
+                        <p>Khao khát được tồn tại, được trở thành - mong muốn có một "cái tôi" vĩnh cửu, bất tử.</p>
+                    </div>
+
+                    <div class="aspect-item">
+                        <strong>3. Phi hữu ái (Vibhava-tanha):</strong>
+                        <p>Khao khát không tồn tại, tự hủy diệt - mong muốn chấm dứt, biến mất hoàn toàn.</p>
+                    </div>
+                </div>
+
+                <div class="karma-explanation">
+                    <h4>Mối liên hệ với Nghiệp (Karma):</h4>
+                    <p>"Sự khao khát" này chính là Nghiệp - ý chí, hành động có chủ ý, tạo ra các hiệu ứng và dẫn đến sự tiếp nối của vòng luân hồi. Nguyên nhân của khổ nằm ngay bên trong bản thân sự khổ, chứ không phải từ một thế lực bên ngoài.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Third Noble Truth -->
+        <div class="truth-card" data-truth="3">
+            <div class="truth-header">
+                <div class="truth-number-large">3</div>
+                <h2 class="truth-title-large">Sự thật thứ ba: Diệt (Nirodha)</h2>
+                <div class="truth-subtitle">Sự chấm dứt Khổ</div>
+            </div>
+            <div class="truth-content">
+                <p class="truth-description">
+                    Đây là sự thật về sự giải thoát, tự do khỏi đau khổ. Trạng thái này được gọi là <strong>Niết-bàn</strong> (Nibbana/Nirvana).
+                </p>
+
+                <div class="nirvana-explanation">
+                    <h3>Chấm dứt "sự khao khát":</h3>
+                    <p>Niết-bàn đạt được thông qua việc <strong>loại bỏ hoàn toàn "sự khao khát" (Tanha)</strong>.</p>
+
+                    <h3>Niết-bàn là gì?:</h3>
+                    <p>Không thể dùng ngôn từ để định nghĩa đầy đủ về Niết-bàn vì nó vượt ngoài mọi khái niệm nhị nguyên (tốt/xấu, tồn tại/không tồn tại). Nó thường được mô tả bằng các thuật ngữ phủ định:</p>
+
+                    <ul class="nirvana-qualities">
+                        <li>Sự dập tắt khao khát</li>
+                        <li>Vô điều kiện</li>
+                        <li>Sự chấm dứt mọi khổ đau</li>
+                        <li>Trạng thái bất tử</li>
+                        <li>Hòa bình tuyệt đối</li>
+                    </ul>
+
+                    <h3>Không phải là tự hủy diệt:</h3>
+                    <p>Niết-bàn không phải là sự hủy diệt "cái tôi", mà là sự <strong>hủy diệt ảo tưởng về một "cái tôi"</strong> vĩnh hằng, bất biến.</p>
+
+                    <h3>Có thể đạt được trong đời này:</h3>
+                    <p>Người thực chứng Niết-bàn là người hạnh phúc nhất, hoàn toàn tự do khỏi mọi lo âu, phiền não và sống trọn vẹn trong hiện tại.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fourth Noble Truth -->
+        <div class="truth-card" data-truth="4">
+            <div class="truth-header">
+                <div class="truth-number-large">4</div>
+                <h2 class="truth-title-large">Sự thật thứ tư: Đạo (Magga)</h2>
+                <div class="truth-subtitle">Con đường dẫn đến sự diệt Khổ</div>
+            </div>
+            <div class="truth-content">
+                <p class="truth-description">
+                    Đây là con đường dẫn đến Niết-bàn, được gọi là <strong>"Trung đạo"</strong> (Middle Path) vì nó tránh hai thái cực: tìm kiếm hạnh phúc qua dục lạc và tìm kiếm hạnh phúc qua khổ hạnh.
+                </p>
+
+                <div class="eightfold-path">
+                    <h3>Bát Chánh Đạo (Noble Eightfold Path):</h3>
+                    <p>Con đường này bao gồm tám yếu tố:</p>
+
+                    <div class="path-group">
+                        <h4>Tuệ (Panna) - Trí tuệ:</h4>
+                        <div class="path-item">
+                            <strong>1. Chánh Kiến (Right Understanding):</strong>
+                            <p>Hiểu biết đúng đắn về Tứ Diệu Đế và bản chất thực tại</p>
+                        </div>
+                        <div class="path-item">
+                            <strong>2. Chánh Tư Duy (Right Thought):</strong>
+                            <p>Suy nghĩ không tham, sân, si - hướng tâm đến giải thoát</p>
+                        </div>
+                    </div>
+
+                    <div class="path-group">
+                        <h4>Giới (Sila) - Đạo đức:</h4>
+                        <div class="path-item">
+                            <strong>3. Chánh Ngữ (Right Speech):</strong>
+                            <p>Nói lời chân thật, không nói dối, không nói lời độc ác</p>
+                        </div>
+                        <div class="path-item">
+                            <strong>4. Chánh Nghiệp (Right Action):</strong>
+                            <p>Hành động đúng đắn - không sát sinh, không trộm cắp, không tà dâm</p>
+                        </div>
+                        <div class="path-item">
+                            <strong>5. Chánh Mạng (Right Livelihood):</strong>
+                            <p>Sinh sống bằng nghề nghiệp chính đáng, không gây hại</p>
+                        </div>
+                    </div>
+
+                    <div class="path-group">
+                        <h4>Định (Samadhi) - Thiền định:</h4>
+                        <div class="path-item">
+                            <strong>6. Chánh Tinh Tấn (Right Effort):</strong>
+                            <p>Nỗ lực đúng đắn trong tu tập, cân bằng giữa siêng năng và thư giãn</p>
+                        </div>
+                        <div class="path-item">
+                            <strong>7. Chánh Niệm (Right Mindfulness):</strong>
+                            <p>Chánh niệm về thân, thọ, tâm, pháp - nhận biết rõ ràng hiện tại</p>
+                        </div>
+                        <div class="path-item">
+                            <strong>8. Chánh Định (Right Concentration):</strong>
+                            <p>Thiền định chuyên chú, phát triển tâm bình tĩnh và sáng suốt</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="three-trainings">
+                    <h3>Ba nhóm tu học (Tam vô lậu học):</h3>
+                    <p>Tám yếu tố trên được gom vào ba nhóm chính:</p>
+
+                    <div class="training-item">
+                        <strong>1. Giới (Sila):</strong>
+                        <p>Bao gồm Chánh Ngữ, Chánh Nghiệp, Chánh Mạng. Nền tảng là tình thương và lòng bi mẫn.</p>
+                    </div>
+
+                    <div class="training-item">
+                        <strong>2. Định (Samadhi):</strong>
+                        <p>Bao gồm Chánh Tinh Tấn, Chánh Niệm, Chánh Định. Rèn luyện và phát triển tâm.</p>
+                    </div>
+
+                    <div class="training-item">
+                        <strong>3. Tuệ (Panna):</strong>
+                        <p>Bao gồm Chánh Kiến và Chánh Tư Duy. Là sự hiểu biết đúng đắn về bản chất của vạn vật, mà cốt lõi chính là hiểu thấu Tứ Diệu Đế.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="quote">
+            "Tất cả những gì chúng ta là đều là kết quả của những gì chúng ta đã nghĩ. Tâm là tất cả. Chúng ta trở thành những gì chúng ta nghĩ."
+            <br>- Đức Phật -
+        </div>
+        <div class="dharma-wheel">☸️</div>
+    </footer>
+
+    <!-- Link to external JavaScript file -->
+    <script src="script.js" defer></script>
+</body>
+</html>
