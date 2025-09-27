@@ -72,6 +72,9 @@ function initializeTruthMindmap() {
         }
     }
 
+    // Add mindfulness tooltip functionality
+    initializeMindfulnessTooltips();
+
     function addNodeInteractivity(node, data, type) {
         node.style.cursor = 'pointer';
         node.setAttribute('tabindex', '0');
@@ -372,6 +375,134 @@ document.addEventListener('DOMContentLoaded', () => {
 
     console.log('Four Noble Truths initialization complete');
 });
+
+// Initialize mindfulness tooltips
+function initializeMindfulnessTooltips() {
+    const mindfulnessTerms = document.querySelectorAll('.mindfulness-term');
+
+    // Mindfulness definition data
+    const mindfulnessData = {
+        title: 'Mindfulness',
+        definition: 'Mindfulness là khả năng có mặt đầy đủ và nhận thức về bản thân cũng như môi trường xung quanh mà không bị choáng ngợp. Nó giúp bạn phát triển sự tự tin và cải thiện sức khỏe tâm lý.',
+        benefits: [
+            'Giảm căng thẳng và lo âu',
+            'Cải thiện sự tập trung và chú ý',
+            'Tăng cường cảm giác hạnh phúc',
+            'Phát triển sự tự tin và tự nhận thức',
+            'Cải thiện chất lượng giấc ngủ',
+            'Tăng khả năng điều chỉnh cảm xúc'
+        ],
+        practices: [
+            'Chú ý đến hơi thở',
+            'Thực hiện thiền định hàng ngày',
+            'Sống chánh niệm trong từng khoảnh khắc',
+            'Quan sát cảm xúc mà không phán xét'
+        ]
+    };
+
+    mindfulnessTerms.forEach(term => {
+        term.addEventListener('mouseenter', (e) => {
+            showMindfulnessTooltip(e, mindfulnessData);
+        });
+
+        term.addEventListener('mouseleave', () => {
+            hideMindfulnessTooltip();
+        });
+
+        term.addEventListener('focus', (e) => {
+            showMindfulnessTooltip(e, mindfulnessData);
+        });
+
+        term.addEventListener('blur', () => {
+            hideMindfulnessTooltip();
+        });
+    });
+
+    function showMindfulnessTooltip(event, data) {
+        // Create or get existing tooltip
+        let tooltip = document.querySelector('.mindfulness-tooltip');
+        if (!tooltip) {
+            tooltip = document.createElement('div');
+            tooltip.className = 'tooltip mindfulness-tooltip show';
+            document.body.appendChild(tooltip);
+        }
+
+        // Build tooltip content
+        let tooltipContent = `
+            <div class="tooltip-title">${data.title}</div>
+            <div class="mindfulness-content">${data.definition}</div>
+
+            <div class="mindfulness-benefits">
+                <h4>Lợi ích của Mindfulness:</h4>
+                ${data.benefits.map(benefit => `<div class="benefit-item">${benefit}</div>`).join('')}
+            </div>
+
+            <div class="mindfulness-practice">
+                <h4>Cách thực hành:</h4>
+                ${data.practices.map(practice => `<div class="benefit-item">${practice}</div>`).join('')}
+            </div>
+        `;
+
+        tooltip.innerHTML = tooltipContent;
+        tooltip.className = 'tooltip mindfulness-tooltip show';
+
+        // Position tooltip
+        positionMindfulnessTooltip(tooltip, event.target);
+    }
+
+    function hideMindfulnessTooltip() {
+        const tooltip = document.querySelector('.mindfulness-tooltip');
+        if (tooltip) {
+            tooltip.className = 'tooltip mindfulness-tooltip';
+            setTimeout(() => {
+                if (tooltip && tooltip.className.includes('mindfulness-tooltip') && !tooltip.className.includes('show')) {
+                    tooltip.remove();
+                }
+            }, 300);
+        }
+    }
+
+    function positionMindfulnessTooltip(tooltip, target) {
+        const rect = target.getBoundingClientRect();
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+
+        // Make tooltip visible for measurement
+        tooltip.style.visibility = 'hidden';
+        tooltip.style.display = 'block';
+        tooltip.style.position = 'fixed';
+        tooltip.style.maxWidth = '450px';
+
+        // Force reflow
+        tooltip.offsetHeight;
+
+        const tooltipRect = tooltip.getBoundingClientRect();
+        tooltip.style.visibility = '';
+
+        // Calculate position (prefer above target)
+        let left = rect.left + (rect.width / 2) - (tooltipRect.width / 2);
+        let top = rect.top - tooltipRect.height - 15;
+
+        // Adjust horizontal position
+        if (left < 15) {
+            left = 15;
+        } else if (left + tooltipRect.width > viewportWidth - 15) {
+            left = viewportWidth - tooltipRect.width - 15;
+        }
+
+        // Adjust vertical position
+        if (top < 15) {
+            top = rect.bottom + 15;
+        }
+
+        if (top + tooltipRect.height > viewportHeight - 15) {
+            top = viewportHeight - tooltipRect.height - 15;
+        }
+
+        tooltip.style.left = left + 'px';
+        tooltip.style.top = top + 'px';
+    }
+}
 
 // Add smooth page transitions
 window.addEventListener('beforeunload', () => {
